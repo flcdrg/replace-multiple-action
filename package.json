@@ -28,7 +28,7 @@
   "dependencies": {
     "@actions/core": "^3.0.1",
     "axios": "^1.21.1",
-    "glob": "^14.0.4",
+    "glob": "^15.0.0",
     "lru-cache": "^11.5.4",
     "tslib": "^2.9.1"
   },
