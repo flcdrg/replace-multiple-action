@@ -211,10 +211,10 @@ THE SOFTWARE.
 ---
 
 Name: glob
-Version: 14.0.4
+Version: 15.0.0
 License: BlueOak-1.0.0
 Private: false
-Description: the most correct and second fastest glob implementation in JavaScript
+Description: the correct fast glob implementation in JavaScript
 Repository: git@github.com:isaacs/node-glob.git
 Author: Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/)
 License Text:
