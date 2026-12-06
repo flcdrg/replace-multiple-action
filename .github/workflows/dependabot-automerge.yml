@@ -1,35 +1,33 @@
-name: Dependabot auto-merge
-on: pull_request
+name: Dependabot maintenance
 
-# Based on https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automating-dependabot-with-github-actions#enabling-automerge-on-a-pull-request
+on:
+  workflow_run:
+    workflows: [Dependabot dist preparation]
+    types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
+  actions: read
 
 jobs:
-  dependabot:
-    runs-on: ubuntu-latest
-    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'flcdrg/replace-multiple-action'
-    steps:
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3.1.0
-        continue-on-error: true # Handle 'PR is not from Dependabot, nothing to do' error quietly
-        with:
-          github-token: '${{ secrets.GITHUB_TOKEN }}'
-      - name: Enable auto-merge for Dependabot PRs
-        if: ${{
-          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
-          contains(steps.metadata.outputs.dependency-names, 'actions/checkout') ||
-          contains(steps.metadata.outputs.dependency-names, 'actions/upload-artifact') ||
-          contains(steps.metadata.outputs.dependency-names, 'actions/download-artifact') ||
-          contains(steps.metadata.outputs.dependency-names, 'actions/setup-node') ||
-          contains(steps.metadata.outputs.dependency-names, 'pnpm/action-setup') ||
-          contains(steps.metadata.outputs.dependency-names, 'github/codeql-action')
-          }}
-        run: gh pr merge --auto --merge "$PR_URL"
-        env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+  maintain:
+    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@c707925a4e8165b8cb40782d815c7258fc30631f
+    with:
+      implementation-repository: flcdrg/dependabot-action-maintenance
+      implementation-ref: c707925a4e8165b8cb40782d815c7258fc30631f
+      client-id: ${{ vars.DEPENDABOT_MAINTENANCE_APP_CLIENT_ID }}
+      preparation-workflow: dependabot-dist.yml
+      # Preserve the previous patch/minor policy and major-update allowlist.
+      allowed-major-dependencies: >-
+        actions/checkout,actions/upload-artifact,actions/download-artifact,
+        actions/setup-node,dependabot/fetch-metadata,Azure/login,
+        release-drafter/release-drafter,peter-evans/create-pull-request,
+        actions-tagger/actions-tagger,github/codeql-action
+    secrets:
+      app-private-key: ${{ secrets.DEPENDABOT_MAINTENANCE_APP_PRIVATE_KEY }}
