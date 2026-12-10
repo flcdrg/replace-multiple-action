@@ -211,7 +211,7 @@ THE SOFTWARE.
 ---
 
 Name: glob
-Version: 15.0.0
+Version: 15.0.2
 License: BlueOak-1.0.0
 Private: false
 Description: the correct fast glob implementation in JavaScript
