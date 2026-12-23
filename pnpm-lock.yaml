@@ -293,8 +293,8 @@ importers:
         specifier: ^4.71.0
         version: 4.71.0
       rollup-plugin-license:
-        specifier: ^3.7.2
-        version: 3.7.2(picomatch@4.0.7)(rollup@4.71.0)
+        specifier: ^3.8.0
+        version: 3.8.0(picomatch@4.0.7)(rollup@4.71.0)
       ts-jest:
         specifier: ^29.4.15
         version: 29.4.15(@babel/core@8.0.6)(@jest/transform@30.5.2)(@jest/types@30.5.1)(babel-jest@30.5.2(@babel/core@8.0.6))(jest-util@30.5.1)(jest@30.5.2(@types/node@20.19.43)(supports-color@8.1.1))(typescript@6.0.3)
@@ -2938,11 +2938,11 @@ packages:
     engines: {node: '>= 0.4'}
     hasBin: true
 
-  rollup-plugin-license@3.7.2:
-    resolution: {integrity: sha512-xsEifZTR9xIFzgXqhNEoWmdM8mwLyEynXr50krGTCv/OhBAXS8+YFDWpD7pdT3Q1DZdt9T9yu7sACEfYiRdq8A==}
+  rollup-plugin-license@3.8.0:
+    resolution: {integrity: sha512-k5FZX9NyCpYKBHE2KaLUl2dfffZVEa57H/2mAObki7B1R27zmMod2mfnQoBsI5/FAoHWQbbRdPmI7ea41WNrYQ==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0
+      rollup: ^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0
 
   rollup@4.71.0:
     resolution: {integrity: sha512-cQt7DdTdN2RZQ7zaGNMh9mJDAo2pP4KoX+WCp7Ud9Cr2I95VQf/WRHBcykiSh2q4lRri8Botoc1hZ1o6hJ17nQ==}
@@ -6367,7 +6367,7 @@ snapshots:
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
 
-  rollup-plugin-license@3.7.2(picomatch@4.0.7)(rollup@4.71.0):
+  rollup-plugin-license@3.8.0(picomatch@4.0.7)(rollup@4.71.0):
     dependencies:
       commenting: 1.1.0
       fdir: 6.5.0(picomatch@4.0.7)
